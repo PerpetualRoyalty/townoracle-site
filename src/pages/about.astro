@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Todo from '../components/Todo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../lib/site';
+
+const principles = [
+  { title: 'People decide, AI informs.', text: 'Forecasts and briefings support staff and elected boards. They never replace their judgment.' },
+  { title: 'Every data point has a source.', text: 'Each report and dataset carries where it came from, so anyone can check it.' },
+  { title: 'Privacy by default.', text: 'No personal data is published, and public maps generalize locations.' },
+  { title: 'Open by default for public data.', text: 'Public information stays public and easy to inspect.' },
+  { title: 'Built for small budgets.', text: 'Designed for towns and special districts that can’t staff a data team.' },
+];
+---
+<Base
+  title="About"
+  description="TownOracle started in Santa Rosa Beach, Florida, to help every resident help their community see problems early. Our story, principles, and Good Combinator ties."
+>
+  <PageHero
+    title="About TownOracle"
+    crumbLabel="About"
+    eyebrow="Our story"
+    lede="Civic intelligence, rooted in community."
+  />
+
+  <section class="section" aria-labelledby="origin-heading">
+    <div class="container narrow">
+      <p class="answer">TownOracle is a civic intelligence project that started in Santa Rosa Beach, Florida. This page covers where it came from, the principles it runs on, who leads it, and how it fits in the Good Combinator ecosystem.</p>
+      <h2 id="origin-heading">Where it started</h2>
+      <p>TownOracle started in Santa Rosa Beach, Florida, where tourism, growth, and fragile coastal dune lakes and bays meet. Every season brings more visitors, more building, and more pressure on roads, stormwater systems, and water quality.</p>
+      <p>The question was simple: what if every resident could help the community see problems early?</p>
+    </div>
+  </section>
+
+  <section class="section section--sage" aria-labelledby="principles-heading">
+    <div class="container">
+      <h2 id="principles-heading">Principles</h2>
+      <ol class="principles grid grid-3">
+        {principles.map((p) => (
+          <li class="card">
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="founder-heading">
+    <div class="container narrow">
+      <h2 id="founder-heading">Founder</h2>
+      <h3>Doug Liles</h3>
+      <Todo>Doug Liles bio (two or three sentences, role and relevant background).</Todo>
+    </div>
+  </section>
+
+  <section class="section section--forest" aria-labelledby="ecosystem-heading">
+    <div class="container narrow">
+      <h2 id="ecosystem-heading">Part of the Good Combinator ecosystem</h2>
+      <p>TownOracle is part of the Good Combinator ecosystem, alongside its GovTech work.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href={SITE.gcBadgeUrl}>Explore Good Combinator GovTech</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .principles { list-style: none; padding: 0; margin: 0; }
+</style>

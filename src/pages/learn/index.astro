@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import VideoFacade from '../../components/VideoFacade.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Base
+  title="Learn: insights and videos"
+  description="Plain-language insights and videos on community reporting, environmental crowdsourcing, and AI forecasting for small towns and special districts."
+>
+  <PageHero title="Learn" eyebrow="Insights and videos" />
+    <div class="container answer-wrap">
+      <p class="answer">Learn collects our articles and videos on community reporting, environmental crowdsourcing, and AI forecasting for small places. Start with an insight below, or watch the short explainer.</p>
+    </div>
+
+    <section class="section" id="insights" aria-labelledby="insights-heading">
+      <div class="container">
+        <h2 id="insights-heading">Insights</h2>
+        <ul class="grid grid-3 post-list" role="list">
+          {posts.map((post) => (
+            <li class="card card--link">
+              <p class="post-meta">
+                <span class="tag">{post.data.tag}</span>
+                <span class="meta"><time datetime={iso(post.data.pubDate)}>{fmt(post.data.pubDate)}</time> · {post.data.readMinutes} min read</span>
+              </p>
+              <h3><a href={`/learn/${post.id}`}>{post.data.title}</a></h3>
+              <p>{post.data.description}</p>
+              <span class="more" aria-hidden="true">Read the article →</span>
+            </li>
+          ))}
+        </ul>
+        <p class="meta rss"><a href="/learn/rss.xml">Subscribe via RSS</a></p>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="videos" aria-labelledby="videos-heading">
+      <div class="container">
+        <h2 id="videos-heading">Videos</h2>
+        <VideoFacade headingLevel="h3" />
+        <p class="meta more-videos">More videos coming.</p>
+      </div>
+    </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .answer-wrap { padding-top: clamp(2rem, 5vw, 3rem); }
+  .answer-wrap .answer { margin: 0; }
+  .post-list { list-style: none; padding: 0; margin: 0; }
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.75rem; }
+  .post-list h3 { font-size: 1.3rem; }
+  .rss { margin-top: 1.5rem; }
+  .more-videos { margin-top: 1.5rem; }
+</style>

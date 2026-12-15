@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Todo from '../../components/Todo.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+<Base
+  title="Save Our Bay case study"
+  description="Save Our Bay is a community app for reporting environmental conditions, with geotagged photos, automatic metadata, accessibility features, and recognition."
+>
+  <PageHero
+    title="Save Our Bay"
+    eyebrow="Case study"
+    lede="A community app for reporting environmental conditions around the bay."
+    crumbs={[{ href: '/projects', label: 'Projects' }]}
+  />
+
+  <div class="section">
+    <div class="container">
+      <p class="answer">Save Our Bay is a community app that lets residents report environmental conditions with a geotagged photo. This case study covers why we built it, how reporting works, the accessibility choices we made, and what comes next.</p>
+      <Todo>Confirm saveourbay.net is live and owned by TownOracle before linking to it from this page.</Todo>
+      <Todo>Save Our Bay launch date.</Todo>
+
+      <div class="prose">
+        <section aria-labelledby="challenge-heading">
+          <h2 id="challenge-heading">The challenge</h2>
+          <p>Bays and coastal dune lakes change quickly. Residents who walk, fish, and paddle these waters notice changes long before a report reaches a desk. That knowledge rarely gets written down in a form anyone can use.</p>
+        </section>
+
+        <section aria-labelledby="built-heading">
+          <h2 id="built-heading">What we built</h2>
+          <p>Save Our Bay is a community app for reporting environmental conditions. Residents upload a geotagged photo of what they see. The app attaches location, time, and weather automatically, so each report carries the context needed to make sense of it.</p>
+        </section>
+
+        <section aria-labelledby="design-heading">
+          <h2 id="design-heading">Design choices: accessibility first</h2>
+          <p>A reporting tool only works if everyone can use it. Save Our Bay was designed with accessibility features from the start:</p>
+          <ul>
+            <li>Large buttons that are easy to tap outdoors.</li>
+            <li>Voice commands for hands-free reporting.</li>
+            <li>Screen reader support.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="reporting-heading">
+          <h2 id="reporting-heading">How reporting works</h2>
+          <ol>
+            <li>Take a photo of the condition you see.</li>
+            <li>The app geotags it and adds the time and weather automatically.</li>
+            <li>Submit the report.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="recognition-heading">
+          <h2 id="recognition-heading">Recognition</h2>
+          <p>Contributors earn points and badges and can see where they stand on leaderboards. Recognition thanks the people who keep showing up for their bay.</p>
+        </section>
+
+        <section aria-labelledby="next-heading">
+          <h2 id="next-heading">What’s next</h2>
+          <ul>
+            <li><strong>AI analysis.</strong> Combining reports with public data to spot patterns and emerging hot spots, so people can decide what to do about them.</li>
+            <li><strong>Tamper-evident records.</strong> A history of every contribution that shows where each data point came from.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="results-heading">
+          <h2 id="results-heading">Results</h2>
+          <p>We will publish results here once we can back them with numbers and sources.</p>
+          <Todo>Save Our Bay results: number of users and reports, and any outcomes (with dates and sources).</Todo>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <CtaBand />
+</Base>

@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const fmt = (x: Date) =>
+  x.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const canonical = `${SITE.url}/learn/${post.id}`;
+
+const related = (await getCollection('posts'))
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  datePublished: iso(d.pubDate),
+  dateModified: iso(d.updatedDate ?? d.pubDate),
+  author: { '@type': 'Person', name: d.author },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  image: `${SITE.url}/og-default.png`,
+};
+---
+<Base title={d.title} description={d.description} ogType="article" jsonLd={articleLd}>
+  <PageHero title={d.title} crumbs={[{ href: '/learn', label: 'Learn' }]} />
+  <div class="section post-body">
+    <div class="narrow">
+      <p class="answer">{d.answer}</p>
+      <p class="meta byline">
+        By {d.author} · <time datetime={iso(d.pubDate)}>{fmt(d.pubDate)}</time> · {d.readMinutes} min read · <span class="tag">{d.tag}</span>
+      </p>
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+  </div>
+
+  {related.length > 0 && (
+    <section class="section section--paper" aria-labelledby="related-heading">
+      <div class="narrow">
+        <h2 id="related-heading">Related</h2>
+        <ul class="related" role="list">
+          {related.map((p) => (
+            <li><a href={`/learn/${p.id}`}>{p.data.title}</a> <span class="meta">· {p.data.readMinutes} min read</span></li>
+          ))}
+        </ul>
+        <p><a href="/learn">All insights and videos</a></p>
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</Base>
+
+<style>
+  .post-body { padding-top: clamp(2rem, 5vw, 3rem); }
+  .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 2rem; }
+  .related { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+  .related li + li { margin-top: 0.6rem; }
+  .related a { font-weight: 600; }
+</style>

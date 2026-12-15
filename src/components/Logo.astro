@@ -1,0 +1,26 @@
+---
+/**
+ * Swappable logo component. TODO(CONFIRM): keep existing Wix logo or adopt this mark
+ * (map pin with tree-ring interior) + Fraunces wordmark. Replace the <svg> to swap.
+ */
+interface Props { onDark?: boolean; size?: number }
+const { onDark = false, size = 34 } = Astro.props;
+---
+<span class:list={['logo', { 'logo--dark': onDark }]}>
+  <svg class="logo-mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <path d="M20 2C12.3 2 6 8.1 6 15.7 6 26 20 38 20 38s14-12 14-22.3C34 8.1 27.7 2 20 2Z" fill="currentColor" />
+    <circle cx="20" cy="15.5" r="8.6" fill="none" stroke="var(--logo-ring)" stroke-width="1.6" />
+    <circle cx="20" cy="15.5" r="5.4" fill="none" stroke="var(--logo-ring)" stroke-width="1.6" />
+    <circle cx="20" cy="15.5" r="2.2" fill="var(--logo-ring-core)" />
+  </svg>
+  <span class="logo-word">Town<span class="logo-oracle">Oracle</span></span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--forest-deep); --logo-ring: var(--sand); --logo-ring-core: var(--amber); }
+  .logo-mark { color: var(--forest); flex: none; }
+  .logo-word { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; letter-spacing: -0.01em; color: var(--forest-deep); }
+  .logo-oracle { color: var(--teal); }
+  .logo--dark .logo-mark { color: var(--sage); --logo-ring: var(--forest-deep); }
+  .logo--dark .logo-word { color: var(--paper); }
+  .logo--dark .logo-oracle { color: var(--sage); }
+</style>

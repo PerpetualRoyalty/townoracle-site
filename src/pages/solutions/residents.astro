@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const items = [
+  {
+    icon: 'pin',
+    title: 'Report in under a minute',
+    text: 'Snap a geotagged photo or answer a short survey. Location, time, and weather attach automatically, so you don’t have to type them.',
+  },
+  {
+    icon: 'check',
+    title: 'See what happened to your report',
+    text: 'Follow your report’s status as it is checked, added to the record, and brought to the people who can act on it.',
+  },
+  {
+    icon: 'people',
+    title: 'Recognition for contributors',
+    text: 'Earn points and badges and see your name on community leaderboards. Local rewards appear only where a local partner program exists.',
+  },
+];
+const reportables = [
+  'Flooding and standing water',
+  'Water quality concerns',
+  'Beach and dune erosion',
+  'Potholes and failing culverts',
+  'Unsafe crossings',
+  'Illegal dumping',
+];
+---
+<Base
+  title="For residents"
+  description="Report flooding, erosion, failing culverts, or unsafe crossings in under a minute, follow your report’s status, and get recognized for helping your community."
+>
+  <PageHero
+    title="For residents"
+    eyebrow="Solutions"
+    lede="You see it first. TownOracle helps make sure the right people see it too."
+    crumbs={[{ href: '/solutions', label: 'Solutions' }]}
+  />
+
+  <section class="section" aria-labelledby="how-heading">
+    <div class="container">
+      <p class="answer">Residents use TownOracle to report problems they notice, like flooding, erosion, or an unsafe crossing, in under a minute. You can see what happened to your report and get recognized for helping your community see problems early.</p>
+      <h2 id="how-heading">How it works for you</h2>
+      <div class="grid grid-3">
+        {items.map((i) => (
+          <article class="card">
+            <Icon name={i.icon} />
+            <h3>{i.title}</h3>
+            <p>{i.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="report-heading">
+    <div class="container narrow">
+      <h2 id="report-heading">What you can report</h2>
+      <ul class="report-list">
+        {reportables.map((r) => <li>{r}</li>)}
+      </ul>
+      <p>Your personal details are never published, and public maps generalize locations. <a href="/privacy">Read how we handle your data</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand heading="Want TownOracle where you live?" button="Tell us about your community" href="/contact?role=resident" />
+</Base>
+
+<style>
+  .report-list { padding-left: 1.2rem; columns: 2 14rem; }
+  .report-list li { margin-bottom: 0.35rem; }
+</style>

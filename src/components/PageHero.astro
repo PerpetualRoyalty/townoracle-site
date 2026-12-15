@@ -1,0 +1,37 @@
+---
+/**
+ * Interior page header with breadcrumbs (visible + BreadcrumbList JSON-LD).
+ * crumbs: ancestors only (Home is added automatically); the current page is `title`.
+ */
+import Contours from './Contours.astro';
+import JsonLd from './JsonLd.astro';
+import { SITE } from '../lib/site';
+interface Crumb { href: string; label: string }
+interface Props { title: string; eyebrow?: string; lede?: string; crumbs?: Crumb[]; crumbLabel?: string }
+const { title, eyebrow, lede, crumbs = [], crumbLabel } = Astro.props;
+const all = [{ href: '/', label: 'Home' }, ...crumbs];
+const here = Astro.url.pathname.replace(/\.html$/, '');
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [...all, { href: here, label: crumbLabel ?? title }].map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, SITE.url).href,
+  })),
+};
+---
+<header class="page-hero on-dark">
+  <Contours />
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        {all.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        <li><span aria-current="page">{crumbLabel ?? title}</span></li>
+      </ol>
+    </nav>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</header>
+<JsonLd data={ld} />

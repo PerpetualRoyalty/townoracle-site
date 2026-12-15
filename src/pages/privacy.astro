@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Todo from '../components/Todo.astro';
+---
+<Base
+  title="Privacy policy (draft)"
+  description="Draft privacy policy for TownOracle, a civic reporting platform: what we collect from reports and the contact form, how locations are generalized, and your choices."
+>
+  <PageHero title="Privacy policy" eyebrow="Legal" lede="How TownOracle handles contact messages, community reports, photos, and locations." />
+
+  <div class="section">
+    <div class="narrow">
+      <div class="draft-banner" role="note" aria-label="Draft status">
+        <strong>Draft, pending legal review.</strong> This policy has not been reviewed by counsel yet. Some details below are still being confirmed and may change before it takes effect.
+      </div>
+
+      <p class="answer">This page explains what information TownOracle collects, why, and who can see it. It covers the contact form, community reports with photos and locations, and how to ask us to see, fix, or delete your data.</p>
+
+      <div class="prose">
+        <p class="meta">Effective date: <Todo inline>effective date of this policy</Todo></p>
+
+        <section aria-labelledby="who">
+          <h2 id="who">Who we are</h2>
+          <p>TownOracle is a civic reporting and forecasting platform for communities on Florida’s Gulf Coast. Residents report conditions they see, such as a blocked culvert or a murky outfall, and local decision-makers use that information alongside other data.</p>
+          <p>In this policy, “TownOracle,” “we,” and “us” mean <Todo inline>legal entity name that operates TownOracle</Todo>.</p>
+        </section>
+
+        <section aria-labelledby="collect">
+          <h2 id="collect">What we collect</h2>
+          <h3>When you use the contact form</h3>
+          <ul>
+            <li>Your name and email address.</li>
+            <li>Your organization and role, if you give them.</li>
+            <li>Your message.</li>
+          </ul>
+          <h3>When you submit a report</h3>
+          <ul>
+            <li>Photos you take or upload.</li>
+            <li>The precise location where the report was made.</li>
+            <li>The time of the report.</li>
+            <li>Weather conditions at that time and place, added automatically.</li>
+            <li>Answers to optional survey questions, if you choose to answer them.</li>
+          </ul>
+          <h3>When you visit this website</h3>
+          <ul>
+            <li>Basic, cookieless visit statistics through Vercel Web Analytics, such as which pages are viewed. We do not use third-party advertising or tracking scripts.</li>
+            <li>Video embeds load from youtube-nocookie.com only after you click play. Until then, no request is made to YouTube.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="use">
+          <h2 id="use">How we use it</h2>
+          <ul>
+            <li>To answer your message and follow up on your request.</li>
+            <li>To show community reports on maps and in summaries, so residents and local staff can see conditions.</li>
+            <li>To build and check forecasts that help people decide where to look first.</li>
+            <li>To keep the service working, secure, and free of spam and abuse.</li>
+          </ul>
+          <p>We do not use your information to make automated decisions about you. People make decisions; our tools inform them. See <a href="/responsible-ai">Responsible AI and data</a>.</p>
+        </section>
+
+        <section aria-labelledby="maps">
+          <h2 id="maps">How locations appear on public maps</h2>
+          <p>We keep the precise location of a report so the right people can find the problem. On public maps, we generalize locations so a report can’t be traced to a home or a person. A public map shows the approximate area, not the exact point.</p>
+          <Todo>exact generalization radius or method used on public maps</Todo>
+        </section>
+
+        <section aria-labelledby="moderation">
+          <h2 id="moderation">Moderation</h2>
+          <p>People review reports. We may remove or blur content that shows faces, license plates, or other personal details, and we may remove content that is abusive, off-topic, or unsafe. We may decline to publish a report.</p>
+          <Todo>moderation process: whether reports are reviewed before or after they appear publicly, and who reviews them</Todo>
+        </section>
+
+        <section aria-labelledby="retention">
+          <h2 id="retention">How long we keep it</h2>
+          <p>We keep information only as long as we need it for the purposes above, or as the law requires.</p>
+          <Todo>retention periods for contact messages, reports, photos, and precise locations</Todo>
+        </section>
+
+        <section aria-labelledby="sale">
+          <h2 id="sale">We don’t sell your data</h2>
+          <p>We do not sell personal data. We do not share it for advertising.</p>
+        </section>
+
+        <section aria-labelledby="providers">
+          <h2 id="providers">Service providers</h2>
+          <p>We use a small number of companies to run the service. They handle data only to provide their service to us.</p>
+          <ul>
+            <li><strong>Hosting and visit statistics:</strong> Vercel.</li>
+            <li><strong>Form spam protection:</strong> Cloudflare Turnstile.</li>
+            <li><strong>Contact form delivery:</strong> <Todo inline>name of the service that receives contact form submissions (webhook destination)</Todo></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="public-records">
+          <h2 id="public-records">Government partners and Florida public records</h2>
+          <p>Some reports and data are shared with local governments and special districts so they can act on them. In Florida, information a government agency receives may become a public record under Chapter 119, Florida Statutes. That means it could be released to anyone who requests it, subject to the exemptions in Florida law.</p>
+          <p>Please don’t put information in a report that you wouldn’t want to become public.</p>
+          <Todo>confirm public-records wording with counsel, including which data is shared with government partners and when</Todo>
+        </section>
+
+        <section aria-labelledby="children">
+          <h2 id="children">Children</h2>
+          <p>TownOracle is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child under 13 has sent us information, contact us and we will delete it.</p>
+        </section>
+
+        <section aria-labelledby="requests">
+          <h2 id="requests">Your requests</h2>
+          <p>You can ask us to:</p>
+          <ul>
+            <li>Show you the personal information we hold about you.</li>
+            <li>Correct information that is wrong.</li>
+            <li>Delete your information.</li>
+          </ul>
+          <p>To make a request, use the <a href="/contact">contact page</a>. We may need to confirm your identity first. Information already shared with a government partner may be subject to public-records rules we can’t override.</p>
+          <Todo>dedicated privacy contact method (email or address) and response time for requests</Todo>
+        </section>
+
+        <section aria-labelledby="security">
+          <h2 id="security">Security</h2>
+          <p>We use reasonable safeguards, such as encrypted connections, to protect information. No system is perfectly secure, and we can’t promise that information will never be exposed.</p>
+        </section>
+
+        <section aria-labelledby="changes">
+          <h2 id="changes">Changes to this policy</h2>
+          <p>We will update this page when our practices change and note the new effective date at the top. If a change is significant, we will say so clearly on this site.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .draft-banner {
+    background: var(--sand);
+    border: 2px solid var(--bark);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    color: var(--ink);
+  }
+</style>

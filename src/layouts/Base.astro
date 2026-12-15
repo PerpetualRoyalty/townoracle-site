@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE } from '../lib/site';
+
+interface Props {
+  title: string;              // page title; " | TownOracle" is appended unless it already contains TownOracle
+  description: string;        // unique meta description, 120–160 chars
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { title, description, ogType = 'website', ogImage = SITE.ogImage, noindex = false, jsonLd } = Astro.props;
+const fullTitle = title.includes('TownOracle') ? title : `${title} | TownOracle`;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
+const canonical = new URL(path, SITE.url).href;
+const img = new URL(ogImage, SITE.url).href;
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: 'TownOracle',
+  url: SITE.url,
+  logo: `${SITE.url}/favicon.svg`,
+  description: SITE.description,
+  // TODO(CONFIRM): parentOrganization legal name/URL for Good Combinator
+  parentOrganization: { '@type': 'Organization', name: 'Good Combinator', url: 'https://goodcombinator.ai' },
+  founder: { '@type': 'Person', name: 'Doug Liles' },
+  areaServed: 'Florida Gulf Coast, United States',
+};
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: 'TownOracle',
+  url: SITE.url,
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="TownOracle Insights" href="/learn/rss.xml" />
+    <link rel="preload" href="/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#0B302C" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="TownOracle" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={img} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="TownOracle: Civic intelligence, rooted in community." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={img} />
+
+    <JsonLd data={orgLd} />
+    <JsonLd data={siteLd} />
+    {jsonLd && <JsonLd data={jsonLd} />}
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

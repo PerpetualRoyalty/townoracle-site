@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Page not found"
+  description="This TownOracle page has moved or doesn’t exist. The site was recently reorganized; try Home, How it works, or Contact to find what you need."
+  noindex
+>
+  <section class="section notfound" aria-labelledby="nf-title">
+    <div class="narrow">
+      <p class="eyebrow">Error 404</p>
+      <h1 id="nf-title">Page not found</h1>
+      <p class="answer">That page has moved or doesn’t exist. We recently reorganized the site, so an old link or bookmark may point somewhere that’s gone.</p>
+      <p>Try one of these instead:</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/">Home</a>
+        <a class="btn btn--secondary" href="/how-it-works">How it works</a>
+        <a class="btn btn--secondary" href="/contact">Contact</a>
+      </div>
+    </div>
+  </section>
+</Base>

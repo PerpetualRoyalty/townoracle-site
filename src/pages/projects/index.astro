@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Todo from '../../components/Todo.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+<Base
+  title="Projects"
+  description="TownOracle projects on Florida’s Gulf Coast, starting with Save Our Bay, a community app for reporting environmental conditions around the bay."
+>
+  <PageHero
+    title="Projects"
+    eyebrow="Work in the field"
+    lede="Where community reporting meets real places: bays, dune lakes, and the roads between them."
+  />
+
+  <section class="section" aria-labelledby="current-heading">
+    <div class="container">
+      <p class="answer">This page lists TownOracle projects, starting with Save Our Bay, a community app for reporting environmental conditions. Each project has its own case study with what we built and why.</p>
+      <h2 id="current-heading">Current project</h2>
+      <div class="grid grid-2">
+        <article class="card card--link">
+          <Icon name="wave" />
+          <p class="tag">Case study</p>
+          <h3><a href="/projects/save-our-bay">Save Our Bay</a></h3>
+          <p>A community app for reporting environmental conditions around the bay, with geotagged photos, automatic location, time, and weather, and accessibility built in from the start.</p>
+          <span class="more" aria-hidden="true">Read the case study →</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="future-heading">
+    <div class="container narrow">
+      <h2 id="future-heading">Future pilots</h2>
+      <p>We are talking with small towns and special districts about pilots. New projects will appear here once they are underway, with the facts to back them up.</p>
+      <Todo>List any confirmed upcoming pilots (community, focus area, start date) or leave this note as is.</Todo>
+      <p><a href="/solutions/government">See how a 90-day pilot works</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

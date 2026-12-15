@@ -1,0 +1,57 @@
+---
+/**
+ * The Report → Verify → Forecast → Decide loop, drawn as connected tree rings.
+ * The SVG is decorative; the ordered list is the accessible (and no-CSS) version.
+ */
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
+const steps = [
+  { n: 1, name: 'Report', anchor: 'report', text: 'Residents snap a geotagged photo or answer a short survey. Location, time, and weather attach automatically.' },
+  { n: 2, name: 'Verify', anchor: 'verify', text: 'Reports are checked, de-duplicated, and recorded with a tamper-evident history, so everyone can trust where a data point came from.' },
+  { n: 3, name: 'Forecast', anchor: 'forecast', text: 'AI combines community reports with public data (traffic, utilities, rainfall, tides) to model scenarios and flag emerging hot spots.' },
+  { n: 4, name: 'Decide', anchor: 'decide', text: 'Staff and elected boards get plain-language briefings with the evidence attached. People make the call; the model informs it.' },
+];
+const pos = [ { x: 200, y: 70 }, { x: 330, y: 200 }, { x: 200, y: 330 }, { x: 70, y: 200 } ];
+---
+<div class="loop">
+  <svg class="loop-svg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+    <circle cx="200" cy="200" r="130" fill="none" stroke="var(--bark)" stroke-width="1.5" stroke-dasharray="4 6" />
+    <circle cx="200" cy="200" r="58" fill="none" stroke="var(--teal)" stroke-width="1.2" opacity=".5" />
+    <circle cx="200" cy="200" r="38" fill="none" stroke="var(--teal)" stroke-width="1.2" opacity=".5" />
+    <circle cx="200" cy="200" r="18" fill="var(--sage)" />
+    {pos.map((p, i) => (
+      <g>
+        <circle cx={p.x} cy={p.y} r="50" fill={i === 2 ? 'var(--amber)' : 'var(--paper)'} stroke={i === 2 ? 'var(--bark)' : 'var(--teal)'} stroke-width="2" />
+        <circle cx={p.x} cy={p.y} r="40" fill="none" stroke={i === 2 ? 'var(--bark)' : 'var(--sage)'} stroke-width="1.2" />
+        <circle cx={p.x} cy={p.y} r="31" fill="none" stroke={i === 2 ? 'var(--bark)' : 'var(--sage)'} stroke-width="1.2" />
+        <text x={p.x} y={p.y + 6} text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="17" fill="var(--forest-deep)">{steps[i].name}</text>
+      </g>
+    ))}
+    <path d="M247 92 L292 136" stroke="var(--teal)" stroke-width="2" marker-end="url(#arr)" />
+    <path d="M306 248 L262 292" stroke="var(--teal)" stroke-width="2" marker-end="url(#arr)" />
+    <path d="M152 307 L108 263" stroke="var(--teal)" stroke-width="2" marker-end="url(#arr)" />
+    <path d="M94 152 L138 108" stroke="var(--teal)" stroke-width="2" marker-end="url(#arr)" />
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--teal)" /></marker></defs>
+  </svg>
+  <ol class="loop-list">
+    {steps.map((s) => (
+      <li class:list={['loop-step', { forecast: s.n === 3 }]}>
+        <span class="loop-num" aria-hidden="true">{s.n}</span>
+        <div>
+          <h3>{detailed ? <a href={`/how-it-works#${s.anchor}`}>{s.name}</a> : s.name}</h3>
+          <p>{s.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+<style>
+  .loop { display: grid; grid-template-columns: minmax(0, 24rem) 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  @media (max-width: 820px) { .loop { grid-template-columns: 1fr; } .loop-svg { max-width: 20rem; margin-inline: auto; } }
+  .loop-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .loop-step { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-items: start; }
+  .loop-num { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: #fff; font-weight: 700; font-family: var(--font-display); }
+  .loop-step.forecast .loop-num { background: var(--amber); color: var(--forest-deep); }
+  .loop-step h3 { margin: 0.2rem 0 0.25rem; }
+  .loop-step p { margin: 0; color: var(--ink); }
+</style>

@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+
+const ways = [
+  {
+    icon: 'check',
+    title: 'Sponsor recognition rewards',
+    text: 'Back the points and badges residents earn with a local reward, like a discount or a free coffee, where your business wants to offer one.',
+  },
+  {
+    icon: 'wave',
+    title: 'Sponsor cleanups',
+    text: 'Put your name behind a beach, bay, or dune lake cleanup and help turn reports of illegal dumping into a Saturday morning fix.',
+  },
+  {
+    icon: 'data',
+    title: 'Sponsor data drives',
+    text: 'Fund a focused push to document one problem, like standing water after storms or unsafe crossings near a school.',
+  },
+];
+---
+<Base
+  title="For local partners"
+  description="Local businesses and nonprofits can sponsor recognition rewards, cleanups, and data drives with TownOracle. Become a launch partner in your community."
+>
+  <PageHero
+    title="For local partners"
+    eyebrow="Solutions"
+    lede="Businesses and nonprofits that want their community to see its problems early, and fix them."
+    crumbs={[{ href: '/solutions', label: 'Solutions' }]}
+  />
+
+  <section class="section" aria-labelledby="ways-heading">
+    <div class="container">
+      <p class="answer">Local businesses and nonprofits can sponsor recognition rewards, cleanups, and data drives through TownOracle. We are looking for launch partners in the communities where we start.</p>
+      <h2 id="ways-heading">Ways to take part</h2>
+      <div class="grid grid-3">
+        {ways.map((w) => (
+          <article class="card">
+            <Icon name={w.icon} />
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--forest" aria-labelledby="launch-heading">
+    <div class="container narrow">
+      <h2 id="launch-heading">Become a launch partner</h2>
+      <p>Tell us about your business or nonprofit and the part of town you care about. We’ll talk through what a partnership could look like.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="/contact?role=business">Become a launch partner</a>
+      </div>
+    </div>
+  </section>
+</Base>

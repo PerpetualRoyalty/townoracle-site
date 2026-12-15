@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const cards = [
+  {
+    href: '/solutions/government',
+    icon: 'government',
+    title: 'Local governments and special districts',
+    text: 'Forecasts for stormwater, mobility, and capital planning, with policy-ready briefings and a fixed-scope 90-day pilot.',
+  },
+  {
+    href: '/solutions/residents',
+    icon: 'resident',
+    title: 'Residents',
+    text: 'Report a flooded road or a failing culvert in under a minute, then see what happened to your report.',
+  },
+  {
+    href: '/solutions/partners',
+    icon: 'partner',
+    title: 'Local partners',
+    text: 'Businesses and nonprofits can sponsor recognition rewards, cleanups, and data drives in their own community.',
+  },
+];
+---
+<Base
+  title="Solutions"
+  description="How TownOracle serves local governments and special districts, residents who report what they see, and local partners who back community data."
+>
+  <PageHero
+    title="Solutions"
+    eyebrow="Who TownOracle is for"
+    lede="One loop, three ways in: the people who decide, the people who notice, and the people who help."
+  />
+
+  <section class="section" aria-labelledby="audiences-heading">
+    <div class="container">
+      <p class="answer">TownOracle serves three groups: local governments and special districts, residents, and local partners. Pick the page that fits you to see what TownOracle does for you and how to get started.</p>
+      <h2 id="audiences-heading">Choose your path</h2>
+      <div class="grid grid-3">
+        {cards.map((c) => (
+          <article class="card card--link">
+            <Icon name={c.icon} />
+            <h3><a href={c.href}>{c.title}</a></h3>
+            <p>{c.text}</p>
+            <span class="more" aria-hidden="true">Learn more →</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

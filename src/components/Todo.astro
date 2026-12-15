@@ -1,0 +1,14 @@
+---
+/**
+ * Visible TODO(CONFIRM) placeholder. Rendered in dev and preview builds,
+ * removed entirely from Vercel production builds (VERCEL_ENV=production).
+ * Every instance must also be listed in CONTENT_TODO.md.
+ */
+import { SHOW_TODOS } from '../lib/site';
+interface Props { inline?: boolean }
+const { inline = false } = Astro.props;
+const Tag = inline ? 'span' : 'div';
+---
+{SHOW_TODOS && (
+  <Tag class="todo-confirm" role="note"><strong>TODO(CONFIRM):</strong> <slot /></Tag>
+)}

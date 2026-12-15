@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Todo from '../../components/Todo.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const offers = [
+  {
+    icon: 'forecast',
+    title: 'Forecasts for stormwater, mobility, and capital planning',
+    text: 'See where standing water, failing culverts, and unsafe crossings are likely to show up next season, not after the next storm.',
+  },
+  {
+    icon: 'data',
+    title: 'Works with your GIS and work orders',
+    text: 'Community reports and forecasts are designed to flow into the GIS layers and work-order systems your staff already use.',
+  },
+  {
+    icon: 'doc',
+    title: 'Policy-ready briefings',
+    text: 'Plain-language summaries for staff and elected boards, with the evidence attached. People make the call; the model informs it.',
+  },
+  {
+    icon: 'shield',
+    title: 'Built with public records in mind',
+    text: 'Data handling designed with Florida’s public records law (Chapter 119, F.S.) in mind.',
+  },
+];
+---
+<Base
+  title="For local governments and special districts"
+  description="Forecasts for stormwater, mobility, and capital planning, built for small towns and special districts, with a fixed-scope, fixed-price 90-day pilot."
+>
+  <PageHero
+    title="For local governments and special districts"
+    eyebrow="Solutions"
+    lede="Forecasts and briefings for teams that don’t have a data department."
+    crumbs={[{ href: '/solutions', label: 'Solutions' }]}
+    crumbLabel="Local governments and special districts"
+  />
+
+  <section class="section" aria-labelledby="what-heading">
+    <div class="container">
+      <p class="answer">TownOracle gives small towns and special districts forecasts and plain-language briefings built from resident reports and public data. This page covers what you get, how it fits your existing systems, and how a 90-day pilot works.</p>
+      <h2 id="what-heading">What you get</h2>
+      <div class="grid grid-2">
+        {offers.map((o) => (
+          <article class="card">
+            <Icon name={o.icon} />
+            <h3>{o.title}</h3>
+            <p>{o.text}</p>
+          </article>
+        ))}
+      </div>
+      <Todo>Confirm the Chapter 119, F.S. public records wording with counsel before launch.</Todo>
+    </div>
+  </section>
+
+  <section class="section section--sage" aria-labelledby="pilot-heading">
+    <div class="container narrow">
+      <p class="eyebrow">Pilot offer</p>
+      <h2 id="pilot-heading">A 90-day pilot, fixed scope, fixed price</h2>
+      <p>A pilot is built for procurement: a defined scope, a fixed price, and 90 days to see whether the forecasts help your staff and board make better calls.</p>
+      <ul class="pilot-list">
+        <li><strong>Length:</strong> 90 days.</li>
+        <li><strong>Scope:</strong> fixed, agreed before work starts.</li>
+        <li><strong>Price:</strong> fixed.</li>
+      </ul>
+      <Todo>Pilot scope details: deliverables, number of focus areas, data sources included, staff time required.</Todo>
+      <Todo>Pilot price.</Todo>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact?role=local-government">Start a pilot conversation</a>
+        <a class="btn btn--secondary" href="/how-it-works">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .pilot-list { padding-left: 1.2rem; }
+  .pilot-list li + li { margin-top: 0.35rem; }
+</style>

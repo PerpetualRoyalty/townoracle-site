@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import Contours from '../components/Contours.astro';
+import LoopDiagram from '../components/LoopDiagram.astro';
+import VideoFacade from '../components/VideoFacade.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import Todo from '../components/Todo.astro';
+
+const problems = [
+  { title: 'Plans go stale.', text: 'Infrastructure plans are drawn once and revisited years later. Conditions change every season.' },
+  { title: 'Residents see it first.', text: 'Flooding, erosion, a failing culvert, a dangerous crossing. Neighbors notice long before a report reaches a desk.' },
+  { title: 'Small governments lack analysts.', text: 'A special district or small town can’t staff a data team. Decisions get made on the information that happens to arrive.' },
+];
+
+const focus = [
+  { icon: 'forecast', title: 'AI-backed forecasting', text: 'Spot where standing water, erosion, or road wear is likely to show up next.' },
+  { icon: 'scenario', title: 'Scenario modeling', text: 'Compare what happens to a road or outfall under a heavy rain, a high tide, or a busy season.' },
+  { icon: 'realtime', title: 'Real-time updates', text: 'New reports and readings refresh the picture as conditions change, not once a year.' },
+  { icon: 'data', title: 'Data collection', text: 'Resident photos and surveys sit alongside traffic, utility, rainfall, and tide records.' },
+  { icon: 'adapt', title: 'Ongoing adaptation', text: 'Forecasts are checked against what actually happened, and the plan adjusts.' },
+];
+
+const audiences = [
+  { icon: 'government', href: '/solutions/government', title: 'Local governments and special districts', text: 'Plain-language briefings with the evidence attached, for staff and elected boards.' },
+  { icon: 'resident', href: '/solutions/residents', title: 'Residents', text: 'Report what you see in a minute, and follow what happens next.' },
+  { icon: 'partner', href: '/solutions/partners', title: 'Local partners', text: 'Businesses and nonprofits that want to support community reporting where they work.' },
+];
+---
+<Base
+  title="TownOracle: Civic intelligence for small towns and special districts"
+  description="TownOracle turns resident reports and public data into plain-language forecasts that small towns and special districts on Florida’s Gulf Coast can act on."
+>
+  <section class="hero on-dark" aria-labelledby="hero-heading">
+    <Contours />
+    <div class="container hero-inner">
+      <p class="eyebrow">Civic intelligence for small coastal places</p>
+      <h1 id="hero-heading">Civic intelligence, rooted in community.</h1>
+      <p class="lede">TownOracle turns what residents see and what public data shows into forecasts local leaders can act on. Built on Florida’s Gulf Coast for small towns and special districts.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact">Start a pilot conversation</a>
+        <a class="btn btn--secondary" href="/how-it-works">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section problems" aria-labelledby="problems-heading">
+    <div class="container">
+      <p class="answer">TownOracle helps small towns and special districts turn resident reports and public data into forecasts and plain-language briefings. Residents report what they see, AI finds the patterns, and local staff and boards make the decisions.</p>
+      <h2 id="problems-heading">Why local decisions fall behind</h2>
+      <div class="grid grid-3">
+        {problems.map((p) => (
+          <div class="card">
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="loop-heading">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 id="loop-heading">Report, verify, forecast, decide</h2>
+      <p class="lede">One loop, repeated every season. Each step feeds the next.</p>
+      <LoopDiagram detailed />
+      <p class="loop-more"><a href="/how-it-works">See each step in detail</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="focus-heading">
+    <div class="container">
+      <h2 id="focus-heading">What TownOracle does</h2>
+      <ul class="grid grid-3 focus-list">
+        {focus.map((f) => (
+          <li class="card">
+            <Icon name={f.icon} />
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sage" aria-labelledby="audience-heading">
+    <div class="container">
+      <h2 id="audience-heading">Who it’s for</h2>
+      <div class="grid grid-3">
+        {audiences.map((a) => (
+          <div class="card card--link">
+            <Icon name={a.icon} />
+            <h3><a href={a.href}>{a.title}</a></h3>
+            <p>{a.text}</p>
+            <span class="more" aria-hidden="true">Learn more →</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="project-heading">
+    <div class="container">
+      <p class="eyebrow">Project highlight</p>
+      <h2 id="project-heading">Built here first</h2>
+      <div class="card card--link project-card">
+        <div class="project-mark" aria-hidden="true"><Icon name="wave" /></div>
+        <div>
+          <h3><a href="/projects/save-our-bay">Save Our Bay</a></h3>
+          <p>A community app for reporting environmental conditions around the bay.</p>
+          <Todo>Save Our Bay launch status (launched, in testing, or planned) and date.</Todo>
+          <span class="more" aria-hidden="true">Read the case study →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="video-heading">
+    <div class="container">
+      <p class="eyebrow">Watch</p>
+      <h2 id="video-heading">Part of the Good Combinator ecosystem</h2>
+      <VideoFacade headingLevel="h3" />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero {
+    position: relative; overflow: hidden;
+    background: var(--forest-deep); color: var(--sand);
+    padding-block: clamp(4rem, 11vw, 8rem) clamp(3.5rem, 9vw, 6.5rem);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero h1 { color: var(--paper); max-width: 44rem; }
+  .hero .lede { color: var(--sage); }
+  .focus-list { list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); }
+  .loop-more { margin-top: 2rem; font-weight: 600; }
+  .project-card { flex-direction: row; gap: 1.5rem; align-items: flex-start; max-width: 52rem; }
+  .project-mark { flex: none; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--sage); display: grid; place-items: center; }
+  .project-mark :global(.icon) { margin: 0; color: var(--forest-deep); }
+  .project-card :global(.todo-confirm) { position: relative; z-index: 1; }
+  @media (max-width: 560px) { .project-card { flex-direction: column; } }
+</style>

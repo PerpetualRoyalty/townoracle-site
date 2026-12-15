@@ -1,0 +1,42 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/company", "destination": "/about", "permanent": true },
+    { "source": "/services", "destination": "/solutions", "permanent": true },
+    { "source": "/blog", "destination": "/learn", "permanent": true },
+    { "source": "/media-center", "destination": "/learn", "permanent": true },
+    { "source": "/videos", "destination": "/learn#videos", "permanent": true },
+    { "source": "/blog/:path*", "destination": "/learn", "permanent": true },
+    { "source": "/post/the-power-of-the-crowd-leveraging-community-data-to-drive-change", "destination": "/learn/community-data-to-drive-change", "permanent": true },
+    { "source": "/post/how-ai-driven-predictive-analytics-is-revolutionizing-urban-planning", "destination": "/learn/ai-forecasting-for-small-towns", "permanent": true },
+    { "source": "/post/harnessing-the-power-of-the-masses", "destination": "/learn/environmental-crowdsourcing-explained", "permanent": true },
+    { "source": "/post/transforming-our-community-the-journey-of-developing-an-environmental-crowdsourcing-app", "destination": "/projects/save-our-bay", "permanent": true },
+    { "source": "/post/:path*", "destination": "/learn", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(woff2|svg|png|jpg|webp|avif)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

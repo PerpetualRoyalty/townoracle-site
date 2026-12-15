@@ -1,0 +1,60 @@
+---
+import Logo from './Logo.astro';
+import Todo from './Todo.astro';
+import Contours from './Contours.astro';
+import { NAV, SITE } from '../lib/site';
+---
+<footer class="site-footer on-dark">
+  <Contours />
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Logo onDark />
+      <p class="footer-tag">{SITE.tagline}</p>
+      <p class="footer-addr">
+        <span class="visually-hidden">Address: </span>
+        <Todo inline>public mailing address (current site lists N County Hwy 393, Santa Rosa Beach, FL 32459; confirm before publishing).</Todo>
+      </p>
+    </div>
+    <nav aria-label="Footer">
+      <h2 class="footer-h">Explore</h2>
+      <ul>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Policies">
+      <h2 class="footer-h">Trust</h2>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/responsible-ai">Responsible AI and data</a></li>
+        <li><a href="/learn/rss.xml">RSS feed</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="footer-h">Ecosystem</h2>
+      <a class="gc-badge" href={SITE.gcBadgeUrl} rel="noopener">
+        <img src="/gc_icon_badge.svg" alt="" width="40" height="40" loading="lazy" decoding="async" />
+        <span>Part of the Good Combinator ecosystem</span>
+      </a>
+    </div>
+  </div>
+  <div class="container footer-base">
+    <p>© 2026 TownOracle.ai. A Good Combinator venture. <Todo inline>legal entity name for the copyright line.</Todo></p>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--forest-deep); color: var(--sage); position: relative; overflow: hidden; padding-top: 3.5rem; }
+  .footer-grid { position: relative; z-index: 1; display: grid; gap: 2rem; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; }
+  @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-tag { margin-top: 0.75rem; color: var(--sage); font-family: var(--font-display); font-size: 1.1rem; }
+  .footer-h { font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li + li { margin-top: 0.35rem; }
+  a { color: var(--paper); text-decoration: none; display: inline-block; padding-block: 0.15rem; }
+  a:hover { color: var(--sage); text-decoration: underline; }
+  .gc-badge { display: inline-flex; align-items: center; gap: 0.75rem; border: 1px solid rgb(207 224 211 / 35%); border-radius: 12px; padding: 0.7rem 0.9rem; }
+  .gc-badge img { flex: none; }
+  .footer-base { position: relative; z-index: 1; border-top: 1px solid rgb(207 224 211 / 20%); margin-top: 2.5rem; padding-block: 1.25rem; font-size: 0.9rem; }
+  .footer-base p { margin: 0; }
+</style>

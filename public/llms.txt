@@ -1,0 +1,25 @@
+# TownOracle
+
+> TownOracle is civic intelligence for small towns and special districts. Residents report what they see, reports are verified and kept in a tamper-evident record, AI combines them with public data to forecast and model scenarios, and staff and elected boards decide with the evidence attached. It started in Santa Rosa Beach, Florida, on the Gulf Coast, and is part of the Good Combinator ecosystem.
+
+Principles: People decide, AI informs. Every data point has a source. Privacy by default. Open by default for public data. Built for small budgets.
+
+## Pages
+- [How it works](https://www.townoracle.ai/how-it-works): The Report, Verify, Forecast, Decide loop, data sources, and a sample staff briefing.
+- [Local governments and special districts](https://www.townoracle.ai/solutions/government): Forecasts for stormwater, mobility, and capital planning; 90-day pilot offer.
+- [Residents](https://www.townoracle.ai/solutions/residents): How to report conditions and follow what happens next.
+- [Local partners](https://www.townoracle.ai/solutions/partners): How businesses and nonprofits can sponsor recognition, cleanups, and data drives.
+- [Save Our Bay](https://www.townoracle.ai/projects/save-our-bay): Case study of a community app for reporting environmental conditions.
+- [About](https://www.townoracle.ai/about): Origin story and principles.
+- [Responsible AI and data](https://www.townoracle.ai/responsible-ai): Human-decision rule, model limits, error correction, and what the tamper-evident record does.
+- [Privacy](https://www.townoracle.ai/privacy): Draft privacy policy, pending legal review.
+- [Contact](https://www.townoracle.ai/contact): Start a pilot conversation.
+
+## Insights
+- [Community data to drive change](https://www.townoracle.ai/learn/community-data-to-drive-change)
+- [AI forecasting for small towns](https://www.townoracle.ai/learn/ai-forecasting-for-small-towns)
+- [Environmental crowdsourcing explained](https://www.townoracle.ai/learn/environmental-crowdsourcing-explained)
+
+## Optional
+- [Good Combinator GovTech](https://goodcombinator.ai/govtech)
+- [RSS](https://www.townoracle.ai/learn/rss.xml)

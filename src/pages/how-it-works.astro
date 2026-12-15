@@ -1,0 +1,263 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import Todo from '../components/Todo.astro';
+import { SITE } from '../lib/site';
+
+const steps = [
+  {
+    id: 'report', n: 1, name: 'Report', icon: 'pin',
+    body: [
+      'A resident sees standing water over a road, a slumping dune, or a crosswalk that drivers ignore. They snap a geotagged photo or answer a short survey on their phone.',
+      'Location, time, and weather attach automatically, so the report says where and when without the resident typing it in.',
+    ],
+  },
+  {
+    id: 'verify', n: 2, name: 'Verify', icon: 'shield',
+    body: [
+      'Each report is checked before it counts. Duplicates of the same problem are merged, off-topic or abusive submissions are removed, and photos are compared with nearby reports and conditions.',
+      'Every accepted contribution goes into a tamper-evident record of every contribution: once a report is logged, any later change to it is visible. Staff, residents, and auditors can all trace a data point back to where it came from.',
+    ],
+  },
+  {
+    id: 'forecast', n: 3, name: 'Forecast', icon: 'forecast',
+    body: [
+      'AI combines verified reports with public data, such as traffic counts, rainfall, tide levels, and the stormwater asset inventory. It looks for patterns people would miss reading reports one at a time.',
+      'The output is a set of hot spots and scenarios: where problems are clustering, and what is likely to happen under a heavy rain or a king tide. Each forecast shows the reports and records behind it.',
+    ],
+  },
+  {
+    id: 'decide', n: 4, name: 'Decide', icon: 'people',
+    body: [
+      'Staff and elected boards get a plain-language briefing: what is happening, where, how confident the model is, and the evidence attached. It fits in a board packet.',
+      'People make the call. The model informs the decision, and it never makes one. After action is taken, new reports show whether the fix worked.',
+    ],
+  },
+];
+
+const reportable = [
+  { title: 'Flooding and standing water', icon: 'wave' },
+  { title: 'Water quality concerns', icon: 'wave' },
+  { title: 'Beach and dune erosion', icon: 'pine' },
+  { title: 'Potholes and failing culverts', icon: 'pin' },
+  { title: 'Unsafe crossings', icon: 'people' },
+  { title: 'Illegal dumping', icon: 'pin' },
+];
+
+const feeds = [
+  { title: 'Traffic counts', text: 'Where and when roads and crossings are busiest.' },
+  { title: 'Utility and stormwater assets', text: 'Pipes, culverts, outfalls, and ditches, with location and condition where known.' },
+  { title: 'Rainfall', text: 'Recent and forecast totals, to tie reports to the storms that caused them.' },
+  { title: 'Tide and surge', text: 'Water levels that drive coastal flooding and outfall backups.' },
+  { title: 'Permits', text: 'Construction and development activity that changes drainage and traffic.' },
+];
+---
+<Base
+  title="How it works"
+  description="How TownOracle works: residents report, reports are verified, AI forecasts with public data, and staff and boards decide. See a sample staff briefing."
+>
+  <PageHero
+    title="How TownOracle works"
+    crumbLabel="How it works"
+    eyebrow="Report, verify, forecast, decide"
+    lede="One loop turns what neighbors notice into evidence a board can act on."
+  />
+
+  <section class="section" aria-labelledby="loop-heading">
+    <div class="container">
+      <p class="answer">TownOracle runs a four-step loop: residents report what they see, reports are verified, AI combines them with public data to forecast hot spots, and local staff and boards decide what to do. This page walks through each step, the data involved, what a staff briefing looks like, and how privacy is protected.</p>
+      <h2 id="loop-heading">The four steps</h2>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li class:list={['step', { 'step--forecast': s.id === 'forecast' }]} id={s.id} aria-labelledby={`${s.id}-heading`}>
+            <div class="step-num" aria-hidden="true">{s.n}</div>
+            <div>
+              <h3 id={`${s.id}-heading`}><Icon name={s.icon} class="icon step-icon" />{s.name}</h3>
+              {s.body.map((p) => <p>{p}</p>)}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--sage" aria-labelledby="report-what-heading">
+    <div class="container">
+      <h2 id="report-what-heading">What residents can report</h2>
+      <p class="lede">The things neighbors notice first, often long before they reach a work order.</p>
+      <ul class="grid grid-3 report-list">
+        {reportable.map((r) => (
+          <li class="card report-item"><Icon name={r.icon} /><span>{r.title}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="feeds-heading">
+    <div class="container">
+      <h2 id="feeds-heading">Public data that feeds forecasts</h2>
+      <p class="lede">Community reports carry more weight next to the records a town or district already keeps.</p>
+      <ul class="feeds">
+        {feeds.map((f) => (
+          <li>
+            <Icon name="data" />
+            <div>
+              <h3>{f.title}</h3>
+              <p>{f.text} <Todo inline>{f.title}: integrated today or planned?</Todo></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="briefing-heading">
+    <div class="container">
+      <h2 id="briefing-heading">Sample staff briefing</h2>
+      <p class="lede">What lands on a manager’s desk or in a board packet. Short, specific, with the evidence attached.</p>
+
+      <article class="briefing" aria-labelledby="briefing-title">
+        <p class="briefing-label">Illustrative example</p>
+        <header class="briefing-head">
+          <p class="meta">Staff briefing · Stormwater and roads</p>
+          <h3 id="briefing-title">Emerging hot spots after recent heavy rain</h3>
+        </header>
+        <div class="briefing-body">
+          <figure class="briefing-map">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Illustrative map: a shoreline outline with three highlighted hot spots inland from the bay.">
+              <rect width="320" height="220" fill="var(--sand)" />
+              <path d="M0 150 C40 140 70 165 110 150 S170 120 210 135 S270 170 320 150 L320 220 L0 220 Z" fill="var(--sage)" />
+              <path d="M0 150 C40 140 70 165 110 150 S170 120 210 135 S270 170 320 150" fill="none" stroke="var(--teal)" stroke-width="2" />
+              <path d="M0 120 C50 110 80 130 120 118 S180 92 220 104 S280 132 320 118" fill="none" stroke="var(--bark)" stroke-width="1" stroke-dasharray="3 5" />
+              <path d="M0 85 C60 76 90 96 130 84 S190 60 230 70 S290 98 320 86" fill="none" stroke="var(--bark)" stroke-width="1" stroke-dasharray="3 5" />
+              <g>
+                <circle cx="88" cy="128" r="14" fill="var(--amber)" opacity=".35" />
+                <circle cx="88" cy="128" r="6" fill="var(--bark)" />
+                <text x="88" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="var(--forest-deep)">1</text>
+              </g>
+              <g>
+                <circle cx="188" cy="96" r="14" fill="var(--amber)" opacity=".35" />
+                <circle cx="188" cy="96" r="6" fill="var(--bark)" />
+                <text x="188" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--forest-deep)">2</text>
+              </g>
+              <g>
+                <circle cx="262" cy="140" r="14" fill="var(--amber)" opacity=".35" />
+                <circle cx="262" cy="140" r="6" fill="var(--bark)" />
+                <text x="262" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="var(--forest-deep)">3</text>
+              </g>
+              <text x="300" y="205" text-anchor="end" font-size="11" fill="var(--forest-deep)">Bay</text>
+            </svg>
+            <figcaption class="meta">Locations generalized. Numbers match the findings.</figcaption>
+          </figure>
+          <div>
+            <h4>Findings</h4>
+            <ol class="findings">
+              <li>
+                <p>Repeated standing-water reports near a culvert on a county road, appearing after each heavy rain.</p>
+                <p class="evidence">Evidence: resident photos, rainfall record, asset inventory</p>
+              </li>
+              <li>
+                <p>Water pooling at a low crossing used by pedestrians walking to the beach, worse at high tide.</p>
+                <p class="evidence">Evidence: resident surveys, tide record, traffic counts</p>
+              </li>
+              <li>
+                <p>Dune erosion reports clustered near a beach access, close to recent construction activity.</p>
+                <p class="evidence">Evidence: resident photos, permit records</p>
+              </li>
+            </ol>
+            <div class="briefing-action">
+              <h4>Recommended action for board review</h4>
+              <p>Schedule an inspection of the culvert in finding 1 before the next storm season, and ask staff to report back on cleaning or replacement options. Continue monitoring findings 2 and 3.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="privacy-heading">
+    <div class="container">
+      <h2 id="privacy-heading">Privacy in practice</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <Icon name="shield" />
+          <h3>No personal data published</h3>
+          <p>Names and contact details are never published on public maps or reports. They stay with the staff who follow up.</p>
+        </div>
+        <div class="card">
+          <Icon name="pin" />
+          <h3>Locations generalized</h3>
+          <p>Public maps show an area, not a front door. Exact coordinates stay with staff for work orders.</p>
+        </div>
+        <div class="card">
+          <Icon name="check" />
+          <h3>Reports are moderated</h3>
+          <p>Every report is reviewed before it is shared, and off-topic or abusive submissions are removed.</p>
+        </div>
+      </div>
+      <p class="more-link"><a href="/responsible-ai">Read our approach to responsible AI and data</a></p>
+    </div>
+  </section>
+
+  <section class="section section--sage" aria-labelledby="assistant-heading">
+    <div class="container">
+      <div class="card assistant">
+        <Icon name="chat" />
+        <div>
+          <h2 id="assistant-heading">Try the assistant</h2>
+          <p>Ask the TownOracle GPT how the loop could work for your town or district, or what residents in your area might report.</p>
+          <Todo>Confirm the TownOracle GPT is live and publicly accessible.</Todo>
+          <p><a class="btn btn--primary" href={SITE.gptUrl} rel="noopener">Open the TownOracle GPT<span class="visually-hidden"> (opens ChatGPT)</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  .step {
+    display: grid; grid-template-columns: 3rem 1fr; gap: 1.25rem;
+    background: var(--paper); border-radius: var(--radius); padding: 1.5rem;
+    box-shadow: var(--shadow); border: 1px solid rgb(139 98 56 / 14%);
+    scroll-margin-top: 6rem;
+  }
+  .step-num { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: #fff; font: 700 1.25rem/1 var(--font-display); }
+  .step--forecast .step-num { background: var(--amber); color: var(--forest-deep); }
+  .step h3 { display: flex; align-items: center; gap: 0.6rem; }
+  .step :global(.step-icon) { width: 1.6rem; height: 1.6rem; margin: 0; }
+  .step p:last-child { margin-bottom: 0; }
+  .report-list { list-style: none; margin: 0; padding: 0; }
+  .report-item { flex-direction: row; align-items: center; gap: 0.9rem; font-weight: 600; color: var(--forest-deep); }
+  .report-item :global(.icon) { margin: 0; flex: none; }
+  .feeds { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; max-width: 48rem; }
+  .feeds li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-items: start; }
+  .feeds :global(.icon) { margin: 0; }
+  .feeds h3 { margin-bottom: 0.2rem; font-size: 1.2rem; }
+  .feeds p { margin: 0; }
+  .briefing { background: #fff; border: 1px solid rgb(139 98 56 / 25%); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(1.25rem, 3vw, 2rem); max-width: 60rem; }
+  .briefing-label { display: inline-block; margin: 0 0 1rem; padding: 0.25rem 0.7rem; border: 2px dashed var(--bark); border-radius: 999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5A3E1F; }
+  .briefing-head { border-bottom: 1px solid rgb(139 98 56 / 25%); margin-bottom: 1.25rem; }
+  .briefing-head .meta { margin: 0 0 0.25rem; }
+  .briefing-body { display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: clamp(1.25rem, 3vw, 2rem); }
+  @media (max-width: 760px) { .briefing-body { grid-template-columns: 1fr; } }
+  .briefing-map { margin: 0; }
+  .briefing-map svg { width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid rgb(139 98 56 / 20%); }
+  .briefing-map figcaption { margin-top: 0.4rem; }
+  .briefing h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .findings { padding-left: 1.3rem; margin: 0 0 1.5rem; }
+  .findings li + li { margin-top: 0.75rem; }
+  .findings p { margin: 0; }
+  .evidence { color: var(--muted); font-size: 0.9rem; }
+  .briefing-action { background: var(--sand); border-left: 4px solid var(--teal); padding: 0.9rem 1rem; border-radius: var(--radius-sm); }
+  .briefing-action p { margin: 0; }
+  .more-link { margin-top: 1.5rem; font-weight: 600; }
+  .assistant { flex-direction: row; gap: 1.25rem; align-items: flex-start; max-width: 48rem; }
+  .assistant h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .assistant :global(.icon) { flex: none; }
+  @media (max-width: 560px) { .assistant { flex-direction: column; } }
+</style>

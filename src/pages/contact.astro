@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Todo from '../components/Todo.astro';
+
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const roles = [
+  { value: 'local-government', label: 'Local government' },
+  { value: 'special-district', label: 'Special district' },
+  { value: 'resident', label: 'Resident' },
+  { value: 'business', label: 'Business' },
+  { value: 'nonprofit', label: 'Nonprofit' },
+  { value: 'press', label: 'Press' },
+  { value: 'other', label: 'Other' },
+];
+---
+<Base
+  title="Contact"
+  description="Start a pilot conversation with TownOracle. Local governments, special districts, residents, businesses, nonprofits, and press can reach us here."
+>
+  <PageHero
+    title="Contact"
+    eyebrow="Start a pilot conversation"
+    lede="Tell us what your community is trying to see more clearly."
+  />
+
+  <section class="section" aria-labelledby="form-heading">
+    <div class="container narrow">
+      <p class="answer">Use this form to start a pilot conversation or ask a question about TownOracle. Tell us who you are and what your community is trying to see more clearly, and we will reply by email.</p>
+      <Todo>Reply-time promise (the brief suggests “We reply within two business days”; confirm what you can commit to).</Todo>
+
+      <h2 id="form-heading">Send us a message</h2>
+      <p class="meta">All fields marked “required” must be filled in.</p>
+
+      <form id="contact-form" class="form" action="/api/contact" method="post" novalidate>
+        <div class="field">
+          <label for="cf-name">Name (required)</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="cf-email">Email (required)</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+        </div>
+        <div class="field">
+          <label for="cf-org">Organization</label>
+          <input id="cf-org" name="organization" type="text" autocomplete="organization" maxlength="160" />
+        </div>
+        <div class="field">
+          <label for="cf-role">I am a (required)</label>
+          <select id="cf-role" name="role" required>
+            <option value="">Choose one</option>
+            {roles.map((r) => <option value={r.value}>{r.label}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-message">Message (required)</label>
+          <textarea id="cf-message" name="message" required maxlength="5000" aria-describedby="cf-message-hint"></textarea>
+          <p class="hint" id="cf-message-hint">What are you trying to see more clearly? A flooded road, a failing culvert, a capital plan?</p>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="cf-website">Company website</label>
+          <input id="cf-website" class="hp" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="field check">
+          <input id="cf-consent" name="consent" type="checkbox" value="true" required />
+          <label for="cf-consent">I agree that TownOracle may use this information to reply to me. See our <a href="/privacy">privacy policy</a>. (required)</label>
+        </div>
+
+        {siteKey ? (
+          <div class="cf-turnstile" data-sitekey={siteKey}></div>
+        ) : (
+          <Todo>Turnstile keys are not configured. Set PUBLIC_TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY in Vercel.</Todo>
+        )}
+
+        <div>
+          <button type="submit" class="btn btn--primary">Send message</button>
+        </div>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  const MESSAGES: Record<string, string> = {
+    ok: 'Thanks. Your message is on its way, and we will reply by email.',
+    not_configured: 'Form not connected yet. Please try again later.',
+    invalid: 'Please check the required fields and try again.',
+    error: 'Something went wrong. Please try again in a few minutes.',
+  };
+
+  function show(state: 'ok' | 'error', key: string) {
+    if (!status) return;
+    status.dataset.state = state;
+    status.textContent = MESSAGES[key] ?? MESSAGES.error;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const role = params.get('role');
+  const roleSelect = form?.elements.namedItem('role') as HTMLSelectElement | null;
+  if (role && roleSelect && [...roleSelect.options].some((o) => o.value === role)) roleSelect.value = role;
+  if (params.get('sent') === '1') show('ok', 'ok');
+  else if (params.get('error')) show('error', params.get('error') === 'not_configured' ? 'not_configured' : 'error');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      show('error', 'invalid');
+      form.reportValidity();
+      return;
+    }
+    const button = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (button) button.disabled = true;
+    const data: Record<string, unknown> = Object.fromEntries(new FormData(form));
+    data.consent = (form.elements.namedItem('consent') as HTMLInputElement).checked;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (res.ok) {
+        form.reset();
+        show('ok', 'ok');
+      } else if (body.error === 'not_configured') {
+        show('error', 'not_configured');
+      } else if (res.status === 400) {
+        show('error', 'invalid');
+      } else {
+        show('error', 'error');
+      }
+    } catch {
+      show('error', 'error');
+    } finally {
+      if (button) button.disabled = false;
+      (window as any).turnstile?.reset?.();
+    }
+  });
+</script>

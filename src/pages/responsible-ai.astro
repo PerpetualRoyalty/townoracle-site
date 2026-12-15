@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Todo from '../components/Todo.astro';
+---
+<Base
+  title="Responsible AI and data"
+  description="How TownOracle uses AI: people decide and AI informs, forecasts have limits, results are checked against what happened, and every data point has a source."
+>
+  <PageHero title="Responsible AI and data" eyebrow="Principles" lede="The rules we hold ourselves to when we turn community reports into forecasts." />
+
+  <div class="section">
+    <div class="narrow">
+      <p class="answer">TownOracle uses AI to inform local decisions, never to make them. This page explains the limits of our forecasts, how we check and correct them, and what our tamper-evident record can and can’t do.</p>
+
+      <Todo>counsel and board review of this page before launch</Todo>
+
+      <div class="prose">
+        <section aria-labelledby="people-decide">
+          <h2 id="people-decide">People decide, AI informs</h2>
+          <p>Every forecast and summary we produce is advice for a person to weigh. A public works director, a district manager, or a resident decides what to do next.</p>
+          <ul>
+            <li>No automated enforcement. TownOracle does not issue citations, fines, or notices.</li>
+            <li>No automated decisions about individuals. We don’t score, rank, or flag people.</li>
+            <li>A person reviews any output before it guides spending, scheduling, or public messages.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="limits">
+          <h2 id="limits">What our models can’t do</h2>
+          <ul>
+            <li><strong>Forecasts are probabilities, not promises.</strong> “Likely to flood after heavy rain” means more likely than usual, not certain.</li>
+            <li><strong>They depend on data coverage.</strong> Where we have few reports or sensors, forecasts are weaker. We aim to flag thin coverage alongside the forecast.</li>
+            <li><strong>They can miss things.</strong> A culvert nobody has reported can fail without warning.</li>
+            <li><strong>Community reports have blind spots.</strong> Reports skew toward places where people walk, live, and choose to report. Quiet roads, back lots, and the edges of a dune lake may be under-reported.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="validation">
+          <h2 id="validation">How we check forecasts</h2>
+          <p>We compare forecasts with what actually happened: the standing water that was reported, the outfall reading that was taken, the work order that was closed. When a forecast keeps missing, we change the model or stop using it.</p>
+          <Todo>validation method details: metrics used, how often forecasts are checked, and where results are published</Todo>
+        </section>
+
+        <section aria-labelledby="errors">
+          <h2 id="errors">How we correct errors</h2>
+          <p>If you see a wrong report, a bad location, or a forecast that doesn’t match what you see on the ground, tell us through the <a href="/contact">contact page</a>. We review it, fix the data or the output, and log the correction so the change is visible.</p>
+        </section>
+
+        <section aria-labelledby="record">
+          <h2 id="record">What the tamper-evident record does and doesn’t do</h2>
+          <p>We keep a tamper-evident record of every contribution. The record may use blockchain-style hashing: each entry gets a fingerprint, so any later change shows up.</p>
+          <h3>It does</h3>
+          <ul>
+            <li>Show when a contribution was recorded.</li>
+            <li>Show whether it was changed afterward.</li>
+          </ul>
+          <h3>It doesn’t</h3>
+          <ul>
+            <li>Prove that a report is true. A person still has to check it.</li>
+            <li>Identify people publicly.</li>
+            <li>Hold any monetary value.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="provenance">
+          <h2 id="provenance">Every data point has a source</h2>
+          <p>Each report, reading, and dataset carries a note of where it came from and when: a resident’s photo, a county gauge, a public weather feed. When a forecast draws on data, you can trace it back to those sources.</p>
+        </section>
+
+        <section aria-labelledby="privacy-default">
+          <h2 id="privacy-default">Privacy by default</h2>
+          <p>We collect only what a report needs. Public maps show generalized locations, not exact points, and we don’t sell personal data. Details are in our <a href="/privacy">privacy policy</a>.</p>
+        </section>
+
+        <section aria-labelledby="open-default">
+          <h2 id="open-default">Open by default for public data</h2>
+          <p>Data that is already public, or that a community shares for public use, should stay open. Where we can, we publish it in formats others can reuse, without personal details.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>

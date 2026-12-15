@@ -1,0 +1,19 @@
+---
+interface Props { heading?: string; button?: string; href?: string }
+const {
+  heading = 'Your community already knows what’s changing. Let’s make it count.',
+  button = 'Talk to us about a pilot',
+  href = '/contact',
+} = Astro.props;
+---
+<section class="cta-band on-dark" aria-labelledby="cta-heading">
+  <div class="container cta-inner">
+    <h2 id="cta-heading">{heading}</h2>
+    <a class="btn btn--light" href={href}>{button}</a>
+  </div>
+</section>
+<style>
+  .cta-band { background: var(--teal); color: #fff; padding-block: clamp(2.5rem, 6vw, 4rem); }
+  .cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .cta-band h2 { color: #fff; margin: 0; max-width: 36rem; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+</style>

@@ -1,0 +1,27 @@
+---
+/** Line icons in the Rooted Growth style. Decorative unless a label is passed. */
+interface Props { name: string; label?: string; class?: string }
+const { name, label, class: cls = 'icon' } = Astro.props;
+const paths: Record<string, string> = {
+  forecast: '<path d="M4 19h16"/><path d="M4 15l4-4 3 3 5-6 4 4"/><circle cx="16" cy="8" r="1.2" fill="currentColor"/>',
+  scenario: '<path d="M6 4v6a4 4 0 0 0 4 4h4"/><path d="M6 10v10"/><circle cx="6" cy="4" r="1.6"/><circle cx="17" cy="14" r="2.2"/><circle cx="6" cy="20" r="1.6"/>',
+  realtime: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+  data: '<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/>',
+  adapt: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
+  government: '<path d="M3 21h18"/><path d="M5 21V10M9.5 21V10M14.5 21V10M19 21V10"/><path d="M2 10h20L12 3 2 10Z"/>',
+  resident: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/>',
+  partner: '<path d="M8 12l3 3 5-5"/><path d="M3 12l4-5h4l2 2"/><path d="M21 12l-4-5h-3"/><path d="M5 14l4 4 2-1 2 2 6-6"/>',
+  pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  check: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/>',
+  shield: '<path d="M12 3l7 3v5.5c0 4.4-3 8.1-7 9.5-4-1.4-7-5.1-7-9.5V6l7-3Z"/><path d="M9 12l2 2 4-4"/>',
+  people: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.6-3.2 3-5.5 6-5.5s5.4 2.3 6 5.5"/><path d="M15 15c2.6 0 4.6 1.8 5.2 4.5"/>',
+  wave: '<path d="M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M12 3v6M9 6l3 3 3-3"/>',
+  pine: '<path d="M12 2l-5 7h3l-4 6h4l-3 5h10l-3-5h4l-4-6h3l-5-7Z"/><path d="M12 20v2"/>',
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/>',
+  arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+};
+const body = paths[name] ?? paths.check;
+---
+<svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+  role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} focusable="false" set:html={body} />
