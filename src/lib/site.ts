@@ -23,8 +23,8 @@ export const SITE = {
   },
 };
 
-/** TODO(CONFIRM) boxes show everywhere except Vercel production builds. */
-export const SHOW_TODOS = process.env.VERCEL_ENV !== 'production';
+/** TODO(CONFIRM) boxes show unless HIDE_TODOS=true is set at build time (set it in Vercel at DNS cutover). */
+export const SHOW_TODOS = process.env.HIDE_TODOS !== 'true';
 
 export const NAV = [
   { href: '/how-it-works', label: 'How it works' },

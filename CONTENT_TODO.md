@@ -1,6 +1,6 @@
 # CONTENT_TODO: facts to confirm before launch
 
-Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows as a dashed amber box; Vercel **production** builds (`VERCEL_ENV=production`) remove them, so a page can go live with the placeholder hidden, but the gap will still be there. Confirm or cut each item before DNS cutover. `npm run check:content` fails if a source file with a TODO isn't listed here.
+Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows as a dashed amber box; builds with `HIDE_TODOS=true` remove them (set that in Vercel only at cutover). Hiding a box doesn't fill the gap. Confirm or cut each item before DNS cutover. `npm run check:content` fails if a source file with a TODO isn't listed here.
 
 ## Sitewide (src/components/Footer.astro, Logo.astro, layouts/Base.astro, public/)
 - [ ] **Public mailing address.** Current Wix site lists N County Hwy 393, Santa Rosa Beach, FL 32459. Keep it public? (Footer.astro)

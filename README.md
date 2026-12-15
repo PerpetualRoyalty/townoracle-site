@@ -26,7 +26,7 @@ Node 20+.
 
 ## TODO(CONFIRM) placeholders
 
-Unconfirmed facts are wrapped in `<Todo>`. They render as dashed boxes in dev and preview, and are removed when `VERCEL_ENV=production`. Every one is listed in `CONTENT_TODO.md`; `npm run check:content` fails if a file with a TODO is missing from that list. Never replace a TODO with an unverified claim.
+Unconfirmed facts are wrapped in `<Todo>`. They render as dashed boxes in dev and preview, and are removed only when the build env var `HIDE_TODOS=true` is set (do this at DNS cutover, after every item is resolved). Every one is listed in `CONTENT_TODO.md`; `npm run check:content` fails if a file with a TODO is missing from that list. Never replace a TODO with an unverified claim.
 
 ## Environment variables (Vercel → Project → Settings → Environment Variables)
 
@@ -35,6 +35,7 @@ Unconfirmed facts are wrapped in `<Todo>`. They render as dashed boxes in dev an
 | `CONTACT_WEBHOOK_URL` | server | Where contact submissions are POSTed as JSON. Unset → form replies "not connected yet". |
 | `TURNSTILE_SECRET_KEY` | server | Cloudflare Turnstile verification. Required in production. |
 | `PUBLIC_TURNSTILE_SITE_KEY` | build | Renders the Turnstile widget. |
+| `HIDE_TODOS` | build | `true` hides TODO(CONFIRM) boxes. Leave unset until cutover. |
 
 Also enable **Web Analytics** in the Vercel project (cookieless; script at `/_vercel/insights/script.js`).
 
