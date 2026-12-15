@@ -1,6 +1,5 @@
 ---
 import Logo from './Logo.astro';
-import Todo from './Todo.astro';
 import Contours from './Contours.astro';
 import { NAV, SITE } from '../lib/site';
 ---
@@ -12,7 +11,7 @@ import { NAV, SITE } from '../lib/site';
       <p class="footer-tag">{SITE.tagline}</p>
       <p class="footer-addr">
         <span class="visually-hidden">Address: </span>
-        <Todo inline>public mailing address (current site lists N County Hwy 393, Santa Rosa Beach, FL 32459; confirm before publishing).</Todo>
+        {SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
       </p>
     </div>
     <nav aria-label="Footer">
@@ -39,7 +38,7 @@ import { NAV, SITE } from '../lib/site';
     </div>
   </div>
   <div class="container footer-base">
-    <p>© 2026 TownOracle.ai. A Good Combinator venture. <Todo inline>legal entity name for the copyright line.</Todo></p>
+    <p>© 2026 {SITE.legalEntity}, d/b/a {SITE.dba}, a 501(c)(3) nonprofit. TownOracle.ai is part of the Good Combinator ecosystem.</p>
   </div>
 </footer>
 <style>

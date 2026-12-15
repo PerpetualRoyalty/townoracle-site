@@ -5,6 +5,9 @@ export const SITE = {
   description:
     'TownOracle turns what residents see and what public data shows into forecasts local leaders can act on. Built on Florida’s Gulf Coast for small towns and special districts.',
   ogImage: '/og-default.png',
+  legalEntity: 'Good Samaritan Institute Inc.',
+  dba: 'MyFL.ai',
+  address: { street: '45 Point Preserve Way', city: 'Santa Rosa Beach', region: 'FL', postalCode: '32459', country: 'US' },
   gcBadgeUrl:
     'https://goodcombinator.ai/govtech?utm_source=standalone_site&utm_medium=referral&utm_campaign=ecosystem_consolidation&utm_content=townoracle.ai',
   gptUrl: 'https://chatgpt.com/g/g-fsp7GQUFz-townoracle-ai-gpt',

@@ -27,8 +27,22 @@ const orgLd = {
   url: SITE.url,
   logo: `${SITE.url}/favicon.svg`,
   description: SITE.description,
-  // TODO(CONFIRM): parentOrganization legal name/URL for Good Combinator
-  parentOrganization: { '@type': 'Organization', name: 'Good Combinator', url: 'https://goodcombinator.ai' },
+  parentOrganization: {
+    '@type': 'NGO',
+    name: SITE.legalEntity,
+    legalName: SITE.legalEntity,
+    alternateName: SITE.dba,
+    nonprofitStatus: 'Nonprofit501c3',
+  },
+  memberOf: { '@type': 'Organization', name: 'Good Combinator', url: 'https://goodcombinator.ai' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.city,
+    addressRegion: SITE.address.region,
+    postalCode: SITE.address.postalCode,
+    addressCountry: SITE.address.country,
+  },
   founder: { '@type': 'Person', name: 'Doug Liles' },
   areaServed: 'Florida Gulf Coast, United States',
 };

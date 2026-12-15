@@ -3,11 +3,8 @@
 Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows as a dashed amber box; builds with `HIDE_TODOS=true` remove them (set that in Vercel only at cutover). Hiding a box doesn't fill the gap. Confirm or cut each item before DNS cutover. `npm run check:content` fails if a source file with a TODO isn't listed here.
 
 ## Sitewide (src/components/Footer.astro, Logo.astro, layouts/Base.astro, public/)
-- [ ] **Public mailing address.** Current Wix site lists N County Hwy 393, Santa Rosa Beach, FL 32459. Keep it public? (Footer.astro)
-- [ ] **Legal entity** for the copyright line "© 2026 TownOracle.ai. A Good Combinator venture." (Footer.astro)
-- [ ] **Logo.** Keep the existing Wix logo, or adopt the new map-pin/tree-ring mark + Fraunces wordmark? Swap the SVG in `src/components/Logo.astro` and `public/favicon.svg`. (Logo.astro)
+- [ ] **Logo.** Keep the new map-pin/tree-ring mark + wordmark, or use the MyFL.ai logo you sent (as the main mark, or as a parent-brand badge)? Swap the SVG in `src/components/Logo.astro` and `public/favicon.svg`. (Logo.astro)
 - [ ] **Good Combinator badge.** `public/gc_icon_badge.svg` is a PLACEHOLDER ("GC" square). Drop in the supplied `gc_icon_badge.svg`.
-- [ ] **Organization JSON-LD `parentOrganization`.** Currently "Good Combinator", https://goodcombinator.ai. Confirm legal name. (layouts/Base.astro)
 
 ## Home `/` (src/pages/index.astro)
 - [ ] Save Our Bay app launch status (launched, in testing, or planned) and date.
@@ -38,7 +35,6 @@ Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows
 
 ## Privacy `/privacy` (src/pages/privacy.astro), page is labeled "Draft, pending legal review"
 - [ ] Effective date.
-- [ ] Legal entity that operates TownOracle.
 - [ ] Location generalization radius or method on public maps.
 - [ ] Moderation process: reviewed before or after publication, and by whom.
 - [ ] Retention periods: contact messages, reports, photos, precise locations.
@@ -53,6 +49,8 @@ Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows
 ## Decided by Doug 2026-12-15
 - Save Our Bay case study covers both the app and the PFAS testing, with the PFAS test as the proof point. PFAS facts (13 catfish, Mosquito Control Ditch #10 outfall, April 16, 2024, Pace Analytical, EPA 1633 draft, 14 PFAS, total 96.7 µg/kg, PFOS 66.1 µg/kg, liver composite caveat, EPA-HQ-OW-2025-0654) come from saveourbay.net; PFOS 66.1 µg/kg, date, lab and method also checked against the lab report PDF.
 - Founder bio approved and published on /about, including the commission seat.
+- Address: 45 Point Preserve Way, Santa Rosa Beach, FL 32459 (footer, JSON-LD, privacy).
+- Entity: Good Samaritan Institute Inc., 501(c)(3), d/b/a MyFL.ai (footer, privacy, Organization JSON-LD parentOrganization). Good Combinator kept as ecosystem (memberOf).
 
 ## Verified 2026-12-15 (no action needed)
 - YouTube `Z8FW8J27lAg` exists: "Building Intelligence, One Block at a Time | Good Combinator", channel Good Combinator.
