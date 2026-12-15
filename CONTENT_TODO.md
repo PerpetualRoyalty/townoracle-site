@@ -10,7 +10,7 @@ Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows
 - [ ] **Organization JSON-LD `parentOrganization`.** Currently "Good Combinator", https://goodcombinator.ai. Confirm legal name. (layouts/Base.astro)
 
 ## Home `/` (src/pages/index.astro)
-- [ ] Save Our Bay launch status (launched, in testing, or planned) and date.
+- [ ] Save Our Bay app launch status (launched, in testing, or planned) and date.
 
 ## How it works `/how-it-works` (src/pages/how-it-works.astro)
 - [ ] Traffic counts: integrated today or planned?
@@ -29,12 +29,8 @@ Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows
 - [ ] Any confirmed upcoming pilots (community, focus area, start date), or leave the note as is.
 
 ## Save Our Bay `/projects/save-our-bay` (src/pages/projects/save-our-bay.astro)
-- [ ] **Scope of the case study.** saveourbay.net (checked 2026-12-15) is a Good Samaritan Institute site with PFAS test results from catfish at a Santa Rosa Beach stormwater outfall. It doesn't describe the reporting app or mention TownOracle. Is the case study about the app, the PFAS testing, or both? Link saveourbay.net or not?
-- [ ] Launch date.
-- [ ] Results: users, reports, outcomes, each with date and source.
-
-## About `/about` (src/pages/about.astro)
-- [ ] Approve or edit the **draft bio** now shown in the TODO box (drafted from your GBA member profile and your own description; nothing published until you approve).
+- [ ] App launch status and date (also on Home).
+- [ ] App results: users, reports, outcomes, each with date and source.
 
 ## Contact `/contact` (src/pages/contact.astro)
 - [ ] Reply-time promise (draft says "within two business days").
@@ -54,6 +50,10 @@ Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows
 - [ ] Counsel and board review of the page.
 - [ ] Forecast validation method: metrics, cadence, where results are published.
 
+## Decided by Doug 2026-12-15
+- Save Our Bay case study covers both the app and the PFAS testing, with the PFAS test as the proof point. PFAS facts (13 catfish, Mosquito Control Ditch #10 outfall, April 16, 2024, Pace Analytical, EPA 1633 draft, 14 PFAS, total 96.7 µg/kg, PFOS 66.1 µg/kg, liver composite caveat, EPA-HQ-OW-2025-0654) come from saveourbay.net; PFOS 66.1 µg/kg, date, lab and method also checked against the lab report PDF.
+- Founder bio approved and published on /about, including the commission seat.
+
 ## Verified 2026-12-15 (no action needed)
 - YouTube `Z8FW8J27lAg` exists: "Building Intelligence, One Block at a Time | Good Combinator", channel Good Combinator.
 - https://goodcombinator.ai/videos/building-intelligence-one-block-at-a-time loads, 2:40, English captions, voice-clone note matches.
@@ -63,7 +63,7 @@ Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows
 
 ## Wording added by the builder (not TODOs, but please approve)
 - About: "Every season brings more visitors, more building, and more pressure on roads, stormwater systems, and water quality."
-- Save Our Bay, Results: "We will publish results here once we can back them with numbers and sources."
+- Save Our Bay: "The PFAS test above is the first result. We will add app results here once we can back them with numbers and sources." and "Every number above traces to the lab report."
 - Privacy: "People review reports" and "may remove or blur" faces, plates, abusive content.
 - Responsible AI: a person reviews any output before it guides spending, scheduling, or public messages; "we aim to flag thin coverage alongside the forecast"; "when a forecast keeps missing, we change the model or stop using it."
 

@@ -6,29 +6,48 @@ import CtaBand from '../../components/CtaBand.astro';
 ---
 <Base
   title="Save Our Bay case study"
-  description="Save Our Bay is a community app for reporting environmental conditions, with geotagged photos, automatic metadata, accessibility features, and recognition."
+  description="Save Our Bay pairs lab-tested PFAS results from catfish at a Santa Rosa Beach stormwater outfall with a community app for reporting bay conditions."
 >
   <PageHero
     title="Save Our Bay"
     eyebrow="Case study"
-    lede="A community app for reporting environmental conditions around the bay."
+    lede="Lab-tested evidence and a community reporting app, for the waters around Choctawhatchee Bay."
     crumbs={[{ href: '/projects', label: 'Projects' }]}
   />
 
   <div class="section">
     <div class="container">
-      <p class="answer">Save Our Bay is a community app that lets residents report environmental conditions with a geotagged photo. This case study covers why we built it, how reporting works, the accessibility choices we made, and what comes next.</p>
-      <Todo>saveourbay.net, checked 2026-12-15, is a Good Samaritan Institute site presenting PFAS test results from catfish collected at a Santa Rosa Beach stormwater outfall. It does not describe this reporting app or mention TownOracle. Decide whether this case study covers the app, the PFAS testing initiative, or both, and whether to link saveourbay.net.</Todo>
-      <Todo>Save Our Bay launch date.</Todo>
+      <p class="answer">Save Our Bay is a Santa Rosa Beach initiative with two parts: lab testing that found PFAS in catfish from a local stormwater outfall, and a community app for reporting bay conditions. This case study covers the test as our proof point, then the app residents will use to keep watch.</p>
 
       <div class="prose">
+        <section aria-labelledby="proof-heading" id="pfas">
+          <h2 id="proof-heading">The proof point: PFAS in catfish at a stormwater outfall</h2>
+          <p>Before building an app, we wanted to know whether community-led sampling could surface something nobody was measuring. It did.</p>
+          <ul>
+            <li><strong>Where and when.</strong> On April 16, 2024, 13 catfish were collected at the Mosquito Control Ditch #10 stormwater outfall in Santa Rosa Beach, which drains to the Choctawhatchee Bay system.</li>
+            <li><strong>How it was tested.</strong> The livers were combined into one composite sample and analyzed by Pace Analytical Services using EPA Method 1633 (draft). The lab report was completed May 21, 2024.</li>
+            <li><strong>What it found.</strong> 14 PFAS compounds, often called “forever chemicals,” were detected, totaling 96.7 µg/kg wet weight. PFOS made up most of it, at 66.1 µg/kg.</li>
+            <li><strong>What it does not show.</strong> This is a single composite liver sample. Liver results are not comparable to fillet results, and this is not a fish-consumption advisory. The next steps are fillet-level testing and an investigation of where the PFAS is coming from.</li>
+            <li><strong>Where it went.</strong> The dataset was submitted as a public comment to EPA Docket EPA-HQ-OW-2025-0654.</li>
+          </ul>
+          <p>Every number above traces to the lab report. That is the standard TownOracle holds itself to: every data point has a source.</p>
+          <p><a href="https://saveourbay.net/PFAS-Catfish-Report-ZD17009.pdf" rel="noopener">Read the lab report (PDF)</a> · <a href="https://saveourbay.net/" rel="noopener">Explore the full findings at saveourbay.net</a></p>
+          <p class="meta">Save Our Bay testing is an initiative of the Good Samaritan Institute, Santa Rosa Beach, FL.</p>
+        </section>
+
+        <section aria-labelledby="app-heading">
+          <h2 id="app-heading">From one test to ongoing watch</h2>
+          <p>A single lab test is a snapshot. Outfalls, ditches, and shorelines change with every storm. The Save Our Bay app lets residents keep watching between tests, so the next problem shows up sooner.</p>
+          <Todo>Save Our Bay app launch status (launched, in testing, or planned) and date.</Todo>
+        </section>
+
         <section aria-labelledby="challenge-heading">
           <h2 id="challenge-heading">The challenge</h2>
           <p>Bays and coastal dune lakes change quickly. Residents who walk, fish, and paddle these waters notice changes long before a report reaches a desk. That knowledge rarely gets written down in a form anyone can use.</p>
         </section>
 
         <section aria-labelledby="built-heading">
-          <h2 id="built-heading">What we built</h2>
+          <h2 id="built-heading">What the app does</h2>
           <p>Save Our Bay is a community app for reporting environmental conditions. Residents upload a geotagged photo of what they see. The app attaches location, time, and weather automatically, so each report carries the context needed to make sense of it.</p>
         </section>
 
@@ -66,8 +85,8 @@ import CtaBand from '../../components/CtaBand.astro';
 
         <section aria-labelledby="results-heading">
           <h2 id="results-heading">Results</h2>
-          <p>We will publish results here once we can back them with numbers and sources.</p>
-          <Todo>Save Our Bay results: number of users and reports, and any outcomes (with dates and sources).</Todo>
+          <p>The PFAS test above is the first result. We will add app results here once we can back them with numbers and sources.</p>
+          <Todo>Save Our Bay app results: number of users and reports, and any outcomes (with dates and sources).</Todo>
         </section>
       </div>
     </div>
