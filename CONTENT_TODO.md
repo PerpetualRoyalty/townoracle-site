@@ -18,7 +18,7 @@ Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows
 - [ ] Rainfall: integrated today or planned?
 - [ ] Tide and surge: integrated today or planned?
 - [ ] Permits: integrated today or planned?
-- [ ] TownOracle GPT (https://chatgpt.com/g/g-fsp7GQUFz-townoracle-ai-gpt) is live and publicly accessible.
+- [ ] TownOracle GPT (https://chatgpt.com/g/g-fsp7GQUFz-townoracle-ai-gpt) is live and public. Automated check was inconclusive (ChatGPT serves bots an empty page); click-test while signed out.
 
 ## Solutions: government `/solutions/government` (src/pages/solutions/government.astro)
 - [ ] Chapter 119, F.S. public-records wording, reviewed by counsel.
@@ -29,12 +29,12 @@ Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows
 - [ ] Any confirmed upcoming pilots (community, focus area, start date), or leave the note as is.
 
 ## Save Our Bay `/projects/save-our-bay` (src/pages/projects/save-our-bay.astro)
-- [ ] saveourbay.net is live and owned by TownOracle (link is not rendered until confirmed).
+- [ ] **Scope of the case study.** saveourbay.net (checked 2026-12-15) is a Good Samaritan Institute site with PFAS test results from catfish at a Santa Rosa Beach stormwater outfall. It doesn't describe the reporting app or mention TownOracle. Is the case study about the app, the PFAS testing, or both? Link saveourbay.net or not?
 - [ ] Launch date.
 - [ ] Results: users, reports, outcomes, each with date and source.
 
 ## About `/about` (src/pages/about.astro)
-- [ ] Doug Liles bio (two or three sentences).
+- [ ] Approve or edit the **draft bio** now shown in the TODO box (drafted from your GBA member profile and your own description; nothing published until you approve).
 
 ## Contact `/contact` (src/pages/contact.astro)
 - [ ] Reply-time promise (draft says "within two business days").
@@ -53,6 +53,13 @@ Every `TODO(CONFIRM)` on the site, by page. In dev and preview builds each shows
 ## Responsible AI `/responsible-ai` (src/pages/responsible-ai.astro)
 - [ ] Counsel and board review of the page.
 - [ ] Forecast validation method: metrics, cadence, where results are published.
+
+## Verified 2026-12-15 (no action needed)
+- YouTube `Z8FW8J27lAg` exists: "Building Intelligence, One Block at a Time | Good Combinator", channel Good Combinator.
+- https://goodcombinator.ai/videos/building-intelligence-one-block-at-a-time loads, 2:40, English captions, voice-clone note matches.
+- https://goodcombinator.ai/govtech loads and already lists TownOracle in its GovTech cluster.
+- No Good Combinator icon/badge file is published on goodcombinator.ai, so the badge stays a placeholder until you send `gc_icon_badge.svg`.
+- DNS for townoracle.ai is at Wix; MX forwards email via Namecheap. See `docs/CUTOVER_RUNBOOK.md`.
 
 ## Wording added by the builder (not TODOs, but please approve)
 - About: "Every season brings more visitors, more building, and more pressure on roads, stormwater systems, and water quality."
